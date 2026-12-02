@@ -1,5 +1,5 @@
 #!/bin/bash
-VENV=/usr/local/share/wiedehopf-mlat-client/venv
+VENV=/usr/local/share/flightsurf-mlat-client/venv
 
 rm -rf "$VENV"
 python3 -m venv "$VENV"

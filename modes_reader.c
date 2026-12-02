@@ -533,15 +533,15 @@ static PyObject *radarcape_position_to_dict(uint8_t *data)
     float lat, lon, alt;
 
 #if PY_MAJOR_VERSION >= 3 && PY_MINOR_VERSION >=11
-    lat = PyFloat_Unpack4(data + 4, 1);
+    lat = PyFloat_Unpack4((const char *) data + 4, 1);
     if (lat == -1.0 && PyErr_Occurred())
         return NULL;
 
-    lon = PyFloat_Unpack4(data + 8, 1);
+    lon = PyFloat_Unpack4((const char *) data + 8, 1);
     if (lon == -1.0 && PyErr_Occurred())
         return NULL;
 
-    alt = PyFloat_Unpack4(data + 12, 1);
+    alt = PyFloat_Unpack4((const char *) data + 12, 1);
     if (alt == -1.0 && PyErr_Occurred())
         return NULL;
 #else
